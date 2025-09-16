@@ -6,6 +6,7 @@ import Glossary from "../components/Glossary";
 import FAQ from "../components/FAQ";
 import SearchBox from "../components/SearchBox"; // already added
 import { initialFactors } from "../data/initialFactors";
+import SearchSection from "../components/SearchSection";
 
 const glossaryItems = [
   {
@@ -104,17 +105,14 @@ export default function Home() {
       <div className="grid gap-8 md:gap-10">
         {/* NEW: Search first & prominent */}
         <div id="search">
-          <SectionCard
-            title="Ask a Question"
-            subtitle="Type an ecological question (RAG connection comes next)."
-            rightSlot={
-              <span className="rounded-full bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 ring-1 ring-blue-200">
-                Start here
-              </span>
-            }
-          >
-            <SearchBox onSearch={(q) => console.log("Search (UI only):", q)} />
-          </SectionCard>
+          {/* Search (highlighted, different theme) */}
+          <div id="search">
+            <SearchSection>
+              <SearchBox
+                onSearch={(q) => console.log("Search (UI only):", q)}
+              />
+            </SearchSection>
+          </div>
         </div>
 
         {/* Factors */}
